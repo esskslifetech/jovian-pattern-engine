@@ -1,0 +1,23 @@
+# Jovian Pattern Engine - Python dependencies
+# Core scientific stack
+numpy>=1.24
+scipy>=1.11
+matplotlib>=3.7
+
+# ML / clustering
+scikit-learn>=1.3
+umap-learn>=0.5
+
+# Audio
+librosa>=0.10
+soundfile>=0.12
+sounddevice>=0.4
+
+# Data export
+h5py>=3.9
+jinja2>=3.1
+networkx>=3.1
+
+# GUI
+PyQt6>=6.5
+pyqtgraph>=0.13

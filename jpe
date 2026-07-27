@@ -1,0 +1,44 @@
+#!/bin/bash
+# Launcher for Jovian Pattern Engine
+# Usage: ./jpe [options]
+#   --no-gui       run headless demo
+#   --comprehensive run the comprehensive demo
+#   --screenshots  capture GUI screenshots
+#   --sample NAME  which sample (default: juno_decametric)
+
+set -e
+cd "$(dirname "$0")"
+export PYTHONPATH=python
+
+case "${1:-}" in
+    --no-gui|-n)
+        shift
+        python3 -m jpe --no-gui "$@"
+        ;;
+    --comprehensive|-c)
+        python3 comprehensive_demo.py
+        ;;
+    --screenshots|-s)
+        shift
+        python3 run_gui_screenshots.py
+        ;;
+    --help|-h)
+        cat <<EOF
+Jovian Pattern Engine launcher
+
+Usage:
+  ./jpe                    Launch the GUI
+  ./jpe --no-gui           Run headless demo
+  ./jpe --comprehensive    Run comprehensive end-to-end demo
+  ./jpe --screenshots      Capture GUI screenshots
+  ./jpe --help             Show this help
+
+Options (passed to the headless demo):
+  --sample NAME            Which sample to use (default: juno_decametric)
+                           Try: test_tones, s_burst, juno_decametric
+EOF
+        ;;
+    *)
+        python3 -m jpe "$@"
+        ;;
+esac

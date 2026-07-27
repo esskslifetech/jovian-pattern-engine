@@ -1,0 +1,42 @@
+analysis:
+  default_fft_size: 4096
+  default_hop_size: 1024
+  window_type: "hann"
+  peak_threshold_db: -40.0
+  min_pattern_duration: 0.05
+  max_pattern_duration: 30.0
+  target_sample_rate: 48000
+comparison:
+  default_methods:
+    - dtw
+    - cross_correlation
+    - spectral_flux
+    - chroma
+  dtw_band_width: 50
+  composite_weights:
+    dtw: 0.35
+    cross_correlation: 0.25
+    spectral_flux: 0.20
+    chroma: 0.20
+connection:
+  spectral_similarity_threshold: 0.80
+  temporal_recurrence_threshold: 0.85
+  enable_ml_clustering: true
+  clustering_method: "dbscan"
+  clustering_eps: 1.5
+  clustering_min_samples: 2
+export:
+  default_image_format: "png"
+  image_dpi: 200
+  report_format: "html"
+gui:
+  theme: "jupiter_dark"
+  spectrogram_colormap: "jupiter"
+  show_pattern_overlays: true
+  log_level: "info"
+  window_width: 1600
+  window_height: 1000
+database:
+  path: "data/jpe_sessions.db"
+  auto_save_interval: 300
+auto_load_synth_on_start: true
