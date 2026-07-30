@@ -1,0 +1,103 @@
+{
+    "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+    "version": "v1.1.0",
+    "entity": {
+        "type": "individual",
+        "role": "maintainer",
+        "name": "Kanishk Soni (ESS-KS Life Tech)",
+        "email": "esskslifetech@gmail.com",
+        "description": "I'm Kanishk, a 16-year-old self-taught developer from Jaipur, India, building free and open-source scientific and developer tooling under ESS-KS Life Tech. My projects span radio astronomy analysis (Jovian Pattern Engine), mathematical sonification (freq-math), data-integrity and ransomware-corruption detection (Corruption Isolation Engine), structural compression (LACUNA), and a new systems programming language with a Rust-based compiler (TECH). All of my work is published freely so that students and independent researchers who lack institutional access can use professional-grade tools. Funding goes toward development hardware and server infrastructure; I publish transparent updates showing what funds were used for, and credit all supporters. As I am a minor, disbursements are handled through my parent/guardian.",
+        "webpageUrl": {
+            "url": "https://github.com/esskslifetech"
+        }
+    },
+    "projects": [
+        {
+            "guid": "jovian-pattern-engine",
+            "name": "Jovian Pattern Engine",
+            "description": "A desktop application for analyzing Jupiter's radio emissions. It processes audio from NASA PDS archives (Voyager PRA, Galileo PWS, Juno Waves) and ground stations (RadioJOVE) using DSP and machine learning: STFT-based adaptive burst detection, S/L/N-burst classification, DTW and cross-correlation similarity scoring, clustering (KMeans/DBSCAN with t-SNE/UMAP projection), spectrogram visualization, and export to CSV/JSON/HDF5 catalogs, all in a PyQt6 GUI with an optional C++ backend for ~10x speedups. It exists to give students and amateur radio astronomers the kind of analysis tooling normally locked inside research institutions.",
+            "webpageUrl": {
+                "url": "https://github.com/esskslifetech/jovian-pattern-engine"
+            },
+            "repositoryUrl": {
+                "url": "https://github.com/esskslifetech/jovian-pattern-engine"
+            },
+            "licenses": ["spdx:MIT"],
+            "tags": ["radio-astronomy", "dsp", "machine-learning", "scientific-computing", "desktop-app", "python", "education"]
+        },
+        {
+            "guid": "tech-language",
+            "name": "TECH programming language",
+            "description": "A Rust-based compiler for the TECH systems programming language with a full pipeline: lexer, parser, type checker, TECH IR, optimizer, and x86-64 code generation. Supports generics, traits, compile-time evaluation (@comptime), arrays, loops, modules, and auto-vectorized SIMD. Includes a Python driver, incremental build cache, REPL, and a self-extracting .tech format with LZSS compression.",
+            "webpageUrl": {
+                "url": "https://github.com/esskslifetech/tech"
+            },
+            "repositoryUrl": {
+                "url": "https://github.com/esskslifetech/tech"
+            },
+            "licenses": ["spdx:MIT"],
+            "tags": ["programming-language", "compiler", "rust", "systems-programming", "developer-tools"]
+        },
+        {
+            "guid": "freq-math",
+            "name": "freq-math",
+            "description": "A mathematical sonifier that converts equations into sound, bridging abstract mathematical concepts and auditory perception. Combines a high-performance C++ backend with Python audio synthesis for mathematical exploration, education, and creative expression.",
+            "webpageUrl": {
+                "url": "https://github.com/esskslifetech/freq-math"
+            },
+            "repositoryUrl": {
+                "url": "https://github.com/esskslifetech/freq-math"
+            },
+            "licenses": ["spdx:MIT"],
+            "tags": ["mathematics", "sonification", "education", "audio", "cpp", "python"]
+        }
+    ],
+    "funding": {
+        "channels": [
+            {
+                "guid": "github-sponsors",
+                "type": "payment-provider",
+                "address": "https://github.com/sponsors/esskslifetech",
+                "description": "GitHub Sponsors (pending approval). Recurring and one-time sponsorships, receipts provided; parent/guardian completes payout KYC as I am a minor."
+            },
+            {
+                "guid": "bank-transfer",
+                "type": "bank",
+                "address": "",
+                "description": "Direct bank transfer to my parent/guardian's account (details shared on request via email), as I am a minor."
+            }
+        ],
+        "plans": [
+            {
+                "guid": "dev-workstation",
+                "status": "active",
+                "name": "Development workstation (one-time)",
+                "description": "A development machine capable of compiling the C++ backends and training ML clustering models on full-resolution NASA PDS datasets. My current machine cannot reliably build my own projects.",
+                "amount": 150000,
+                "currency": "INR",
+                "frequency": "one-time",
+                "channels": ["github-sponsors", "bank-transfer"]
+            },
+            {
+                "guid": "infra-hosting",
+                "status": "active",
+                "name": "Server and infrastructure costs",
+                "description": "Covers CI, documentation hosting, and a public demo server for the projects for one year.",
+                "amount": 5000,
+                "currency": "INR",
+                "frequency": "monthly",
+                "channels": ["github-sponsors", "bank-transfer"]
+            },
+            {
+                "guid": "goodwill",
+                "status": "active",
+                "name": "Goodwill plan",
+                "description": "Any amount to support ongoing open-source development. All supporters are credited in project READMEs and receive transparent updates on how funds are used.",
+                "amount": 0,
+                "currency": "INR",
+                "frequency": "one-time",
+                "channels": ["github-sponsors", "bank-transfer"]
+            }
+        ]
+    }
+}
