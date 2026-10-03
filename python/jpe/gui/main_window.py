@@ -207,19 +207,19 @@ class MainWindow(QMainWindow):
         tb.setMovable(False)
         self.addToolBar(tb)
         for label, slot in [
-            ("📁 Load", self._action_load),
-            ("🪐 Fetch", self._action_fetch_sample),
-            ("🔍 Analyze", self._action_analyze),
-            ("⚖ Compare", self._action_compare_all),
-            ("🕸 Connect", self._action_build_graph),
-            ("📊 Report", self._action_export_report),
+            ("Load", self._action_load),
+            ("Fetch", self._action_fetch_sample),
+            ("Analyze", self._action_analyze),
+            ("Compare", self._action_compare_all),
+            ("Connect", self._action_build_graph),
+            ("Report", self._action_export_report),
         ]:
             b = QPushButton(label)
             b.clicked.connect(slot)
             tb.addWidget(b)
         tb.addSeparator()
         for label, slot in [
-            ("🎨 Theme", self._action_settings),
+            ("Theme", self._action_settings),
         ]:
             b = QPushButton(label)
             b.clicked.connect(slot)
@@ -249,11 +249,10 @@ class MainWindow(QMainWindow):
         self.tab_patterns = PatternListPanel()
         self.tab_compare = ComparisonPanel(lambda: self.project.catalog.all())
         self.tab_connect = ConnectionPanel(lambda: self.project.catalog.all())
-        self.tabs.addTab(self.tab_wave, "🌊 Waveform")
-        self.tabs.addTab(self.tab_spec, "📊 Spectrogram")
-        self.tabs.addTab(self.tab_patterns, "📋 Patterns")
-        self.tabs.addTab(self.tab_compare, "⚖ Compare")
-        self.tabs.addTab(self.tab_connect, "🕸 Connections")
+        self.tabs.addTab(self.tab_wave, "Waveform")
+        self.tabs.addTab(self.tab_spec, "Spectrogram")
+        self.tabs.addTab(self.tab_compare, "Compare")
+        self.tabs.addTab(self.tab_connect, "Connections")
         # Signals
         self.tab_wave.position_clicked.connect(self._on_position_click)
         self.tab_patterns.pattern_selected.connect(self._on_pattern_selected)
@@ -466,7 +465,10 @@ class MainWindow(QMainWindow):
         if len(self.project.catalog) < 2:
             QMessageBox.information(self, "Need more patterns", "Need at least 2 patterns.")
             return
-        self.project.build_connection_graph()
+        # Use the same selected method for the saved project graph and the
+        # graph rendered in the Connections panel.
+        method = self.tab_connect.method_combo.currentText()
+        self.project.build_connection_graph(methods=[method])
         # Refresh connection panel
         self.tab_connect.build()
         self.tabs.setCurrentWidget(self.tab_connect)

@@ -95,12 +95,11 @@ class SpectrogramPanel(QWidget):
         if self._spec_data is None:
             return
         self._set_colormap(self.cmap_combo.currentText())
-        # Transpose because pyqtgraph ImageItem wants (X, Y)
-        # We display: time along x, frequency along y
-        img = self._spec_data.astype(np.float32)
-        # aspect auto, origin at bottom
-        n_freqs, n_times = img.shape
+        # The DSP matrix is (frequency, time); ImageItem uses its first
+        # dimension as X, so transpose to put time on X and frequency on Y.
+        img = self._spec_data.T.astype(np.float32)
         # Scale: time (s) = frame * hop / sr; freq (Hz) = bin * sr/2 / n_freqs
+        n_times, n_freqs = img.shape
         x_scale = self._hop_size / self._sample_rate
         y_scale = self._sample_rate / 2.0 / n_freqs
         tr = pg.QtGui.QTransform()  # type: ignore

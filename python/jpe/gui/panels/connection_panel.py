@@ -130,8 +130,9 @@ class ConnectionPanel(QWidget):
                             symbolPen=pg.mkPen(10, 10, 15, 200))
             # Labels
             for nid, (x, y) in pos.items():
-                name = self._graph.nodes[nid].name[-8:] if nid in self._graph.nodes else nid
-                text = pg.TextItem(name, color=(232, 224, 208), anchor=(0.5, 0))
+                # Stable, compact IDs remain readable when many nodes cluster.
+                label = nid
+                text = pg.TextItem(label, color=(232, 224, 208), anchor=(0.5, 0))
                 text.setPos(x, y - 0.6)
                 self.plot.addItem(text)
 

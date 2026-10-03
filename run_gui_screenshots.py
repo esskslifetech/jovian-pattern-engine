@@ -73,9 +73,10 @@ QApplication.processEvents(); time.sleep(0.2)
 print("\n[3] Spectrogram tab")
 grab(win, "03_spectrogram")
 
-# Patterns tab
-print("\n[4] Patterns tab")
-win.tabs.setCurrentWidget(win.tab_patterns)
+# Patterns dock
+print("\n[4] Patterns dock")
+win.dock_patterns.show()
+win.dock_patterns.raise_()
 if win.tab_patterns.list.count() > 1:
     win.tab_patterns.list.setCurrentRow(1)
     time.sleep(0.3)
