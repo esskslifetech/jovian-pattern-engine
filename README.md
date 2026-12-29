@@ -5,6 +5,8 @@
 
 The Jovian Pattern Engine is a desktop application for analyzing Jupiter's radio emissions. It processes audio from Voyager, Juno, and ground stations using DSP and ML to detect, visualize, compare, and cluster patterns like S-bursts. Features include spectrograms, similarity metrics, and connection graphs for rigorous data exploration.
 
+**How reliable is a detection?** [Explore the ESS KS Life Tech noise controls and sample report](https://github.com/esskslifetech/.github#what-happens-when-the-tones-disappear). The detector also flags noise, so review candidates before attributing them to Jupiter. The linked page includes setup and sponsored research inquiries.
+
 ---
 
 ## What it does
