@@ -5,7 +5,7 @@
 
 The Jovian Pattern Engine is a desktop application for analyzing Jupiter's radio emissions. It processes audio from Voyager, Juno, and ground stations using DSP and ML to detect, visualize, compare, and cluster patterns like S-bursts. Features include spectrograms, similarity metrics, and connection graphs for rigorous data exploration.
 
-**[Try the offline listening lab](https://github.com/esskslifetech/.github/blob/main/demos/receiver.md)** · Why did removing 402 flags save only 1.96 seconds of listening? Compare eight Radio JOVE excerpts in your browser. The chart works without installation. To hear the retained intervals, select the original recording locally.
+**[Open the interactive listening lab](https://jovian-listening-lab.ess-ks-life-7436.chatgpt.site)** · [Offline version and methods](https://github.com/esskslifetech/.github/blob/main/demos/receiver.md) · Why did removing 402 flags save only 1.96 seconds of listening? Compare eight Radio JOVE excerpts in your browser. The chart works without installation. To hear the retained intervals, select the original recording locally.
 
 **For teachers and radio clubs** · [Propose a sponsored classroom exercise](https://github.com/esskslifetech/.github/issues/new?title=Sponsored%20classroom%20exercise&body=Public%20inquiry.%20Leave%20out%20private%20files%20and%20contact%20details.%0A%0AWho%20will%20use%20this%20lesson%3F%0A%0AWhat%20should%20learners%20discover%3F%0A%0AWhat%20public%20or%20synthetic%20recording%20could%20we%20use%3F%0A%0AWhat%20should%20the%20exercise%20include%3F%0A) with a learning goal and a public or synthetic sample. GitHub issues are public. Omit personal details and private files.
 
